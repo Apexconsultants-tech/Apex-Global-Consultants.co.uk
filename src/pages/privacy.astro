@@ -130,7 +130,7 @@ const toc = [
     <ul role="list" class="ticks" style="margin-top:1rem">
       <li><Icon name="check" size={20} />We collect only what we need to act for you and meet the law.</li>
       <li><Icon name="check" size={20} />We never sell your personal data.</li>
-      <li><Icon name="check" size={20} />Our website uses no advertising or tracking cookies.</li>
+      <li><Icon name="check" size={20} />Google Analytics cookies are optional and require your consent.</li>
       <li><Icon name="check" size={20} />You can ask to see, correct or delete your data at any time.</li>
     </ul>
   </Fragment>
@@ -372,6 +372,7 @@ const toc = [
   <ul>
     <li>our website host and our email provider, which deliver the website and our form messages, and Cloudflare, which protects the website and its forms from spam and attacks, all of whom process it for us under contract</li>
     <li>Cloudflare Web Analytics, which counts visits without cookies and without tracking you across other websites</li>
+    <li>Google Analytics and Google Tag Manager, which load if you enable optional analytics</li>
     <li>government bodies, regulators or law enforcement where the law requires it</li>
   </ul>
   <p>We do not sell your data, rent our mailing lists or send mailings on behalf of other organisations.</p>
@@ -389,8 +390,8 @@ const toc = [
         </tr>
         <tr>
           <td>Analytics</td>
-          <td>Count visits and see which pages are useful, to improve the site. We use Cloudflare Web Analytics, which does not set cookies.</td>
-          <td>No cookies are used</td>
+          <td>Count visits and see which pages are useful. Cloudflare Web Analytics works without cookies. Google Analytics may set cookies if you enable optional analytics.</td>
+          <td>Optional for Google Analytics</td>
         </tr>
         <tr>
           <td>Marketing and social media</td>
@@ -406,7 +407,12 @@ const toc = [
     </table>
   </div>
   <p>
-    You can block or delete cookies in your browser settings; the <a href="https://ico.org.uk/for-the-public/online/cookies/" rel="noopener">ICO has guidance</a> on how. Blocking necessary cookies may stop parts of the site working. If we ever add optional cookies, we will ask for your consent first and update this notice.
+    Use the buttons below to choose whether to allow optional analytics on this browser. You can return here at any time using the Cookie settings link in the footer. You can delete existing cookies in your browser settings.
+  </p>
+  <p data-analytics-status aria-live="polite"></p>
+  <p>
+    <button type="button" class="btn btn-primary" data-analytics-choice="granted">Allow optional analytics</button>
+    <button type="button" class="btn btn-outline" data-analytics-choice="denied">Turn off optional analytics</button>
   </p>
 
   <h3 id="s2-5">2.5 Transfer of data outside the UK</h3>

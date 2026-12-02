@@ -7,6 +7,7 @@ import Footer from '../components/layout/Footer.astro';
 import ActionBar from '../components/page/ActionBar.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Analytics from '../components/seo/Analytics.astro';
+import GoogleTags from '../components/seo/GoogleTags.astro';
 import { site } from '../data/site';
 import { organizationSchema, breadcrumbSchema } from '../lib/schema';
 import ogDefault from '../assets/misc/og-default.jpg';
@@ -40,6 +41,7 @@ const ld = [organizationSchema(new URL(logoImg.src, site.url).href), ...(breadcr
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    <GoogleTags />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
