@@ -8,7 +8,7 @@ reviewed: 2026-11-30
 reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/cash-flow-errors.jpg
-imageAlt: Calculator on printed financial statements next to a laptop
+imageAlt: Calculator beside the keyboard of a silver laptop
 topics: [Property companies, Corporation Tax, Property investment, SDLT]
 ---
 

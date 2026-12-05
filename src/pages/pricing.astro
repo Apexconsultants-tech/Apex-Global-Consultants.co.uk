@@ -20,7 +20,7 @@ const promises = ['Fixed and transparent fees', 'Flexible and scalable', 'UK-bas
 
 <BaseLayout
   title="Accountancy fees and prices from £30 a month | Apex Global"
-  description="Starting prices for bookkeeping, payroll, tax returns, management reporting, advisory, company secretarial and compliance work, with fixed fees agreed upfront."
+  description="See starting prices for accounting, tax, payroll and compliance services, and request a fixed-fee quote for audit, payroll or finance outsourcing."
   breadcrumbs={crumbs}
   schema={faqs.length ? [faqSchema(faqs)] : []}
 >
@@ -47,7 +47,7 @@ const promises = ['Fixed and transparent fees', 'Flexible and scalable', 'UK-bas
 
   <section class="section pricing-cards" aria-labelledby="prices-title">
     <div class="wrap">
-      <h2 id="prices-title" class="sr-only">Starting prices by service</h2>
+      <h2 id="prices-title" class="sr-only">Service fees and quotes</h2>
       <ul role="list" class="plan-grid">
         {
           index.map(({ service: s, href }, i) => {

@@ -8,7 +8,7 @@ reviewed: 2026-11-30
 reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/payroll-essentials.jpg
-imageAlt: Reading glasses resting on a laptop keyboard beside a calculator, ready for a payroll run
+imageAlt: Reading glasses on a laptop keyboard beside a calculator
 topics: [Workplace pensions, Auto-enrolment, Employers, Payroll]
 ---
 

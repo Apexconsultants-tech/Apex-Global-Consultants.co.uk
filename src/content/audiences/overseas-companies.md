@@ -4,7 +4,7 @@ shortTitle: Overseas Companies
 order: 2
 summary: International businesses opening or running a UK subsidiary or branch that need one partner for formation, accounting, tax and payroll.
 image: ../../assets/audiences/overseas-companies.jpg
-imageAlt: International team meeting in a modern UK office
+imageAlt: People working at long desks in a shared office
 seoTitle: UK accounting for overseas companies | Apex Global
 seoDescription: UK company formation, accounting, tax, VAT and payroll for overseas groups setting up or running a UK subsidiary or branch, from an Altrincham-based firm.
 promise: "Your UK finance partner, from company formation to monthly group reporting."

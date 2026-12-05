@@ -4,7 +4,7 @@ shortTitle: Finance Teams
 order: 3
 summary: In-house finance teams that need extra technical capacity on FRS 102, IFRS, leases, impairment or ESG reporting.
 image: ../../assets/audiences/finance-teams.jpg
-imageAlt: Finance team reviewing financial statements together
+imageAlt: Colleagues gathered around a presenter and a wall of sticky notes
 seoTitle: FRS 102 and IFRS support for finance teams | Apex Global
 seoDescription: 'Technical accounting support for finance teams: FRS 102 periodic review changes, IFRS 16 lease models, IAS 36 impairment, IFRS compliance and ESG reporting.'
 promise: "Technical depth on IFRS, FRS 102 and ESG when your team needs it."

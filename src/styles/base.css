@@ -360,6 +360,7 @@
 [data-tone='blue']       { --g-strong: var(--color-primary-deep); --g: var(--color-primary);        --g-on: var(--color-ink);   --g-text: var(--color-primary-deep); }
 [data-tone='green-deep'] { --g-strong: var(--color-secondary-deep); --g: var(--color-secondary-deep); --g-on: var(--color-white); --g-text: var(--color-secondary-deep); }
 [data-tone='green']      { --g-strong: var(--color-secondary-deep); --g: var(--color-secondary);      --g-on: var(--color-ink);   --g-text: var(--color-secondary-deep); }
+[data-tone='teal']       { --g-strong: #086864; --g: #086864; --g-on: var(--color-white); --g-text: #086864; }
 
 /* ---- service explorer ---- */
 .explorer { display: grid; gap: var(--s2); }
@@ -387,10 +388,10 @@
 .ex-links a:hover .ex-link-arrow { transform: translateX(4px); }
 .ex-body .btn { justify-self: start; }
 @media (min-width: 1024px) {
-  .explorer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: var(--s8); row-gap: var(--s1); }
+  .explorer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--area-count), auto) 1fr; column-gap: var(--s8); row-gap: var(--s1); }
   .ex-head { grid-column: 1; grid-row: var(--row); }
   .ex-chev { display: none; }
-  .ex-panel, .ex-panel[data-open='false'] { display: block; grid-column: 2; grid-row: 1 / 6; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), visibility 0s .35s; }
+  .ex-panel, .ex-panel[data-open='false'] { display: block; grid-column: 2; grid-row: 1 / -1; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), visibility 0s .35s; }
   .ex-panel[data-open='true'] { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), visibility 0s; }
   .ex-btn { padding: var(--s2) var(--s2); }
   .ex-num { width: 3.5rem; height: 3.5rem; font-size: 1.25rem; }

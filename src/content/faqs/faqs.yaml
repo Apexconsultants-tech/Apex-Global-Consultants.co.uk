@@ -1,4 +1,16 @@
 # Questions shown on /faq/ (topic) and on service pages (services: [slug]).
+- id: audit-outsourcing-single-file
+  topic: service
+  order: 20
+  services: [audit-outsourcing-support]
+  question: Can we start with a single audit file?
+  answer: Yes. You can scope support for one file or a particular section. We agree the tasks, the evidence required and the date your reviewer needs the file back.
+- id: audit-outsourcing-sign-off
+  topic: service
+  order: 21
+  services: [audit-outsourcing-support]
+  question: Who reviews the work and signs the audit opinion?
+  answer: Your audit firm directs and reviews the work, makes the audit judgements and issues the opinion. Apex hands back the agreed working papers, testing records and open queries for your team to review.
 - id: fixed-fees
   topic: fees
   order: 1

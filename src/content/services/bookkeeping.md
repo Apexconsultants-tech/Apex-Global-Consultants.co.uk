@@ -5,7 +5,7 @@ icon: ledger
 summary: Accurate, up-to-date books every month, so you always know where your business stands.
 menuBlurb: Transactions, ledgers and bank reconciliations
 image: ../../assets/services/bookkeeping.jpg
-imageAlt: Bookkeeper reconciling a business bank account on a laptop
+imageAlt: Two people comparing printed figures beside a laptop
 seoTitle: "Bookkeeping services from £99 a month | Apex Global"
 seoDescription: "Bookkeeping services for UK small businesses and sole traders from £99 a month: transactions, bank reconciliations and monthly summaries in Xero or QuickBooks."
 included:

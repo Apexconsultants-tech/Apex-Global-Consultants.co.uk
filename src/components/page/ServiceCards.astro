@@ -23,10 +23,7 @@ const single = items.length === 1;
           <Image src={s.data.image} alt={s.data.imageAlt} widths={[400, 640]} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" class="svc-img" loading="lazy" />
         )}
         <div class="svc-body">
-          <p class="svc-area">
-            <span class="svc-num">{g.data.number}</span>
-            {g.data.title}
-          </p>
+          <p class="svc-area">{g.data.title}</p>
           <H class="svc-title">
             <a href={href} class="svc-link">
               <Icon name={s.data.icon} size={22} class="svc-icon" />

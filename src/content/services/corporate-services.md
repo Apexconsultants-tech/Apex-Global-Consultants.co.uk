@@ -5,7 +5,7 @@ icon: building
 summary: Company formation, statutory registers and Companies House updates, handled properly from day one.
 menuBlurb: Formation, registers and Companies House
 image: ../../assets/services/corporate-services.jpg
-imageAlt: Company director reviewing incorporation documents
+imageAlt: Three colleagues talking around a table in an open office
 seoTitle: Company formation and secretarial services | Apex Global
 seoDescription: UK company formation, statutory registers, Companies House filings and governance support for UK founders and overseas companies setting up a UK entity.
 included:

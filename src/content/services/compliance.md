@@ -5,7 +5,7 @@ icon: shield
 summary: Annual accounts, statutory returns and internal controls that keep you compliant and in control.
 menuBlurb: Annual accounts, filings, audits and risk
 image: ../../assets/services/compliance.jpg
-imageAlt: Finance team reviewing a set of annual accounts
+imageAlt: Colleagues with laptops attending a presentation around a long table
 seoTitle: "Annual accounts and statutory compliance | Apex Global"
 seoDescription: Annual accounts, HMRC and Companies House submissions, internal audits, governance and risk management for UK companies and UK subsidiaries.
 included:
@@ -31,11 +31,11 @@ howWeHelp:
   - title: One compliance calendar
     text: We bring every deadline into one schedule, agreed with you at the start, and work to it. You always know what is due, what we need from you, and when it will be filed.
     image: ../../assets/help/compliance-1.jpg
-    imageAlt: Notebook, pen and laptop used to plan a compliance calendar
+    imageAlt: Open notebook beside a laptop and a cup of coffee
   - title: Controls that fit your size
     text: Internal audit does not need to be heavyweight. We focus on the areas that matter most for your business and recommend changes your team can realistically make.
     image: ../../assets/help/compliance-2.jpg
-    imageAlt: Finger tapping a tablet to review financial controls
+    imageAlt: Finger tapping a touch screen
 keyFacts:
   - value: '9m'
     label: Private company accounts deadline after the year end

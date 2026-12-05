@@ -8,7 +8,7 @@ reviewed: 2026-11-06
 reviewer: 'Sandeep Kumar, Director'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/ifrs-for-smes.jpg
-imageAlt: Finance colleagues discussing accounting figures around a laptop in a meeting
+imageAlt: Colleagues discussing a document around a table with an open laptop
 topics: [IFRS for SMEs, Financial reporting]
 ---
 

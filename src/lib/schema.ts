@@ -59,7 +59,7 @@ export function breadcrumbSchema(items: { name: string; href: string }[]) {
 
 /** A service, with its starting price as an Offer when one is published. */
 export function serviceSchema(s: { name: string; description: string; url: string; price?: { amount: string; unit: string } }) {
-  const value = s.price ? Number(s.price.amount.replace(/[^0-9.]/g, '')) : NaN;
+  const value = parseFloat(s.price?.amount.replace(/[^0-9.]/g, '') ?? '');
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',

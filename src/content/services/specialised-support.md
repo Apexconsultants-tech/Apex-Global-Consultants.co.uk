@@ -31,7 +31,7 @@ howWeHelp:
   - title: Moving to the cloud without disruption
     text: We migrate your historic balances, set up bank feeds and train your team, so you are running smoothly from the first month.
     image: ../../assets/help/specialised-support-1.jpg
-    imageAlt: Hands working on a laptop while moving accounts to cloud software
+    imageAlt: Hands typing on a laptop beside an open notebook
   - title: Models you can explain to a lender
     text: Our financial models are structured, documented and easy to follow, so lenders and investors can see how the numbers were built.
     image: ../../assets/help/specialised-support-2.jpg

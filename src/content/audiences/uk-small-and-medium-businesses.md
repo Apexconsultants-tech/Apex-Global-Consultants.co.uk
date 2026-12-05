@@ -4,7 +4,7 @@ shortTitle: UK Businesses
 order: 1
 summary: Owner-managed companies and growing teams that want reliable numbers, on-time filings and an accountant who answers the phone.
 image: ../../assets/audiences/uk-small-and-medium-businesses.jpg
-imageAlt: Small business owner reviewing figures in their premises
+imageAlt: Three colleagues talking around a table
 seoTitle: Accountants for UK small and medium businesses | Apex Global
 seoDescription: Fixed-fee bookkeeping, tax, payroll and annual accounts for UK small and medium businesses, with a dedicated accountant based in Altrincham.
 promise: "Reliable numbers, on-time filings and an accountant who knows your business."

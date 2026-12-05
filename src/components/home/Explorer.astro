@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
-import { getGroups, groupHref, serviceHref } from '../../lib/content';
+import { getGroups, groupHref, groupTone, serviceHref } from '../../lib/content';
 
 /**
  * One markup, two layouts:
@@ -17,12 +17,10 @@ interface Props {
 }
 const {
   eyebrow = 'What we do',
-  title = 'Our services, in four clear areas',
+  title = 'Our services, in five clear areas',
   intro = 'Choose an area to see what it covers and who it is for.',
 } = Astro.props;
 const groups = await getGroups();
-// Each service area takes one logo colour: deep blue, sky blue, deep green, green.
-const tone = ['blue-deep', 'blue', 'green-deep', 'green'];
 ---
 
 <section class="section explorer-section" id="services" aria-labelledby="explorer-title">
@@ -33,11 +31,11 @@ const tone = ['blue-deep', 'blue', 'green-deep', 'green'];
       <p class="lead">{intro}</p>
     </header>
 
-    <div class="explorer" data-explorer>
+    <div class="explorer" style={`--area-count:${groups.length}`} data-explorer>
       {
         groups.map((g, i) => (
           <>
-            <h3 class="ex-head" style={`--row:${i + 1}`} data-tone={tone[i % 4]}>
+            <h3 class="ex-head" style={`--row:${i + 1}`} data-tone={groupTone(i)}>
               <button
                 type="button"
                 class="ex-btn"
@@ -61,7 +59,7 @@ const tone = ['blue-deep', 'blue', 'green-deep', 'green'];
               aria-labelledby={`ex-btn-${g.id}`}
               data-ex-panel
               data-open={i === 0 ? 'true' : 'false'}
-              data-tone={tone[i % 4]}
+              data-tone={groupTone(i)}
             >
               <div class="ex-card">
                 <Image

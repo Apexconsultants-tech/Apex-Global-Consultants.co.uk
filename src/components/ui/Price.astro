@@ -12,5 +12,5 @@ const { price: p, class: cls } = Astro.props;
 <p class:list={['price-amount', cls]}>
   {p.from && <span class="price-amount-from">From</span>}
   <strong>{p.amount}</strong>
-  <span class="price-amount-unit">/ {p.unit}</span>
+  {p.unit && <span class="price-amount-unit">/ {p.unit}</span>}
 </p>

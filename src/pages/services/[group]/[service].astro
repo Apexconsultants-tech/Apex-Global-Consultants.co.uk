@@ -1,5 +1,4 @@
 ---
-import FaqDeco from '../../../components/page/FaqDeco.astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -7,9 +6,7 @@ import PageHero from '../../../components/page/PageHero.astro';
 import InPageNav from '../../../components/page/InPageNav.astro';
 import FaqList from '../../../components/page/FaqList.astro';
 import ServiceCards from '../../../components/page/ServiceCards.astro';
-import FinalCta from '../../../components/home/FinalCta.astro';
 import Price from '../../../components/ui/Price.astro';
-import IntroAside from '../../../components/page/IntroAside.astro';
 import Icon from '../../../components/ui/Icon.astro';
 import { getServiceIndex, getFaqs, groupHref } from '../../../lib/content';
 import { serviceSchema, faqSchema } from '../../../lib/schema';
@@ -22,6 +19,8 @@ export async function getStaticPaths() {
 const { ref, index } = Astro.props;
 const { service: s, group: g, href, tone } = ref;
 const d = s.data;
+const quoteParams = new URLSearchParams({ service: d.title, subject: `Quote request for ${d.title}` });
+const quoteHref = `/contact/?${quoteParams}#book`;
 const { Content } = await render(s);
 const faqs = (await getFaqs({ service: s.id })).map((f) => f.data);
 const related = d.related.map((r) => index.find((i) => i.service.id === r.id)).filter((x): x is (typeof index)[number] => Boolean(x));
@@ -46,12 +45,14 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={d.seoTitle ?? `${d.title} | Apex Global`} description={d.seoDescription} image={d.image} breadcrumbs={crumbs} schema={schema} actionBar>
-  <PageHero title={d.title} summary={d.summary} eyebrow={g.data.title} crumbs={crumbs} image={d.image} imageAlt={d.imageAlt} tone={tone} />
+<BaseLayout title={d.seoTitle ?? `${d.title} | Apex Global`} description={d.seoDescription} image={d.image} breadcrumbs={crumbs} schema={schema} bodyClass="services-page" actionBar>
+  <PageHero title={d.title} summary={d.summary} crumbs={crumbs} image={d.image} imageAlt={d.imageAlt} tone={tone}>
+    <a href={quoteHref} class="btn btn-primary" data-track="booking">Get a fixed-fee quote <Icon name="arrow" size={18} /></a>
+  </PageHero>
   <InPageNav items={nav} />
 
   <section class="section-sm intro" id="overview" aria-label="Overview">
-    <div class="wrap intro-grid">
+    <div class="wrap service-overview-grid">
       <div class="intro-main">
         <div class="prose intro-text">
           <Content />
@@ -71,18 +72,15 @@ const schema = [
             </div>
           )
         }
-        <dl class="intro-stats" data-tone={tone}>
-          {
-            d.keyFacts.map((f) => (
-              <div class="intro-stat">
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
       </div>
-      <IntroAside title="Fixed fees" price={d.price} tone={tone} cta="Get a fixed-fee quote" />
+      <dl class="intro-stats" data-tone={tone}>
+        {d.keyFacts.map((f) => (
+          <div class="intro-stat">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
     <span data-intro-end></span>
   </section>
@@ -90,14 +88,12 @@ const schema = [
   <section class="section tinted" id="included" aria-labelledby="inc-title" data-tone={tone}>
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">What's included</p>
-        <h2 id="inc-title" class="h2">Everything covered in our {d.title.toLowerCase()} service</h2>
+        <h2 id="inc-title" class="h2">What's included</h2>
       </header>
       <ul role="list" class="inc-grid">
         {
-          d.included.map((it, i) => (
+          d.included.map((it) => (
             <li class="inc-card">
-              <span class="inc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class="inc-icon"><Icon name={it.icon} size={24} /></span>
               <h3 class="inc-h">{it.title}</h3>
               <p>{it.text}</p>
@@ -114,7 +110,7 @@ const schema = [
         <div class="wrap">
           <header class="section-head">
             <p class="eyebrow">How it works</p>
-            <h2 id="process-title" class="h2">From first call to filed return</h2>
+            <h2 id="process-title" class="h2">{d.processTitle ?? 'From first call to filed return'}</h2>
           </header>
           <ol role="list" class="process-list">
             {d.process.map((step, i) => (
@@ -133,22 +129,18 @@ const schema = [
   <section class="section" id="how" aria-labelledby="how-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">How we help</p>
-        <h2 id="how-title" class="h2">What working with us looks like</h2>
+        <h2 id="how-title" class="h2">How we work with your team</h2>
       </header>
-      <div class="rows">
+      <div class="service-support">
         {
-          d.howWeHelp.map((row, i) => (
-            <div class="row" data-tone={tone}>
-              <div class="row-media">
-                <Image src={row.image} alt={row.imageAlt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 600px, 100vw" class="row-img" loading="lazy" />
-              </div>
-              <div class="row-copy">
-                <span class="row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3 class="row-h">{row.title}</h3>
+          d.howWeHelp.map((row) => (
+            <article class="service-support-card" data-tone={tone}>
+              <Image src={row.image} alt={row.imageAlt} widths={[480, 720, 960]} sizes="(min-width: 768px) min(50vw, 600px), 100vw" class="service-support-img" loading="lazy" />
+              <div class="service-support-copy">
+                <h3>{row.title}</h3>
                 <p>{row.text}</p>
               </div>
-            </div>
+            </article>
           ))
         }
       </div>
@@ -221,7 +213,7 @@ const schema = [
               </div>
             )
           }
-          <a href="/contact/#book" class="btn btn-accent btn-block" data-track="booking">Get a fixed-fee quote <Icon name="arrow" size={18} /></a>
+          <a href={quoteHref} class="btn btn-accent btn-block" data-track="booking">Get a fixed-fee quote <Icon name="arrow" size={18} /></a>
         </div>
       </div>
     </div>
@@ -229,10 +221,9 @@ const schema = [
 
   {
     faqs.length > 0 && (
-      <section class="section tinted faq-zone" id="faqs" aria-labelledby="faq-title">
-        <FaqDeco words={[d.title.split(' ')[0], g.data.title.split(' ')[0], 'Tax', 'Advisory']} />
+      <section class="section tinted" id="faqs" aria-labelledby="faq-title">
         <div class="wrap narrow">
-          <h2 id="faq-title" class="h2 center">{d.title} questions</h2>
+          <h2 id="faq-title" class="h2 center">Common questions</h2>
           <FaqList items={faqs} />
         </div>
       </section>
@@ -249,6 +240,4 @@ const schema = [
       </section>
     )
   }
-
-  <FinalCta idPrefix={`svc-${s.id}`} title={`Talk to us about ${d.title.toLowerCase()}`} />
 </BaseLayout>

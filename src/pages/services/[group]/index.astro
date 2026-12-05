@@ -1,22 +1,20 @@
 ---
-import FaqDeco from '../../../components/page/FaqDeco.astro';
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PageHero from '../../../components/page/PageHero.astro';
+import Breadcrumbs from '../../../components/page/Breadcrumbs.astro';
 import FaqList from '../../../components/page/FaqList.astro';
-import ServiceCards from '../../../components/page/ServiceCards.astro';
-import FinalCta from '../../../components/home/FinalCta.astro';
 import Icon from '../../../components/ui/Icon.astro';
-import IntroAside from '../../../components/page/IntroAside.astro';
-import { getGroups, getServiceIndex, getFaqsForServices, groupHref, groupTones } from '../../../lib/content';
+import { getGroups, getServiceIndex, getFaqsForServices, groupHref, groupTone } from '../../../lib/content';
 import { faqSchema } from '../../../lib/schema';
 
 export async function getStaticPaths() {
   const groups = await getGroups();
-  return groups.map((g, i) => ({ params: { group: g.id }, props: { g, tone: groupTones[i % 4] } }));
+  return groups.map((g, i) => ({ params: { group: g.id }, props: { g, tone: groupTone(i) } }));
 }
 const { g, tone } = Astro.props;
 const d = g.data;
+const quoteHref = `/contact/?${new URLSearchParams({ subject: `Enquiry about ${d.title}` })}#book`;
 const { Content } = await render(g);
 const items = (await getServiceIndex()).filter((r) => r.group.id === g.id);
 const faqs = (await getFaqsForServices(items.map((i) => i.service.id))).map((f) => f.data).slice(0, 6);
@@ -28,56 +26,78 @@ const crumbs = [
 ---
 
 <BaseLayout
-  title={d.seoTitle ?? `${d.title} services | Apex Global`}
+  title={d.seoTitle ?? `${d.title} | Apex Global`}
   description={d.seoDescription}
   image={d.image}
+  bodyClass="services-page"
   breadcrumbs={crumbs}
   schema={faqs.length ? [faqSchema(faqs)] : []}
 >
-  <PageHero title={d.title} summary={d.oneLine} eyebrow={`Service area ${d.number}`} crumbs={crumbs} image={d.image} imageAlt={d.imageAlt} tone={tone} />
-
-  <section class="section-sm intro" aria-label="Introduction">
-    <div class="wrap intro-grid">
-      <div class="prose intro-text">
-        <p class="intro-lead">{d.explainer}</p>
-        <Content />
+  <section class="service-category-hero" data-tone={tone} aria-labelledby="category-title">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="service-category-grid">
+        <div class="service-category-copy">
+          <h1 id="category-title">{d.title}</h1>
+          <p class="lead">{d.explainer}</p>
+          <a href="#svc-title" class="btn btn-primary">Explore services <Icon name="chevron" size={18} /></a>
+        </div>
+        <Image src={d.image} alt={d.imageAlt} widths={[480, 720, 960]} sizes="(min-width: 900px) min(42vw, 580px), 100vw" class="service-category-img" loading="eager" fetchpriority="high" />
       </div>
-      <IntroAside
-        title="Services and starting prices"
-        facts={items.map((i) => ({ label: i.service.data.title, value: `${i.service.data.price.from ? 'From ' : ''}${i.service.data.price.amount} / ${i.service.data.price.unit}` }))}
-        tone={tone}
-        cta="Get a fixed-fee quote"
-      />
     </div>
   </section>
 
-  <section class="section tinted" aria-labelledby="svc-title">
+  <section class="section service-category-list" aria-labelledby="svc-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Services in this area</p>
-        <h2 id="svc-title" class="h2">What we do in {d.title.toLowerCase()}</h2>
+        <h2 id="svc-title" class="h2">How we can help</h2>
       </header>
-      <ServiceCards items={items} images />
+      <div class="service-offerings" data-tone={tone}>
+        {items.map(({ service, href }) => (
+          <article class="service-offering" aria-labelledby={`offering-${service.id}`}>
+            <div class="service-offering-intro">
+              <Icon name={service.data.icon} size={24} class="service-offering-icon" />
+              <h3 id={`offering-${service.id}`} class="h3-lg">{service.data.title}</h3>
+              <p>{service.data.summary}</p>
+              <p class="service-offering-price">
+                {service.data.price.from && 'From '}{service.data.price.amount}{service.data.price.unit && ` / ${service.data.price.unit}`}
+              </p>
+              <a href={href} class="link-arrow">
+                Explore<span class="sr-only"> {service.data.title}</span> <Icon name="arrow" size={18} />
+              </a>
+            </div>
+            <ul role="list" class="service-offering-scope">
+              {service.data.included.slice(0, 3).map(({ title, text }) => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <div><strong>{title}</strong><p>{text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="for-title">
-    <div class="wrap">
-      <div class="for-card" data-tone={tone}>
-        <span class="for-icon"><Icon name="users" size={28} /></span>
-        <div>
-          <h2 id="for-title" class="for-h">Who it is for</h2>
-          <p>{d.forWho}</p>
+  <section class="section-sm service-category-audience" aria-labelledby="for-title" data-tone={tone}>
+    <div class="wrap service-category-grid">
+      <div>
+        <h2 id="for-title" class="h3-lg">Who we help</h2>
+        <p>{d.forWho}</p>
+      </div>
+      <div>
+        <div class="prose">
+          <Content />
         </div>
-        <a href="/who-we-help/" class="link-arrow">Who we help <Icon name="arrow" size={18} /></a>
+        <a href={quoteHref} class="link-arrow" data-track="booking">Discuss your requirements <Icon name="arrow" size={18} /></a>
       </div>
     </div>
   </section>
 
   {
     faqs.length > 0 && (
-      <section class="section tinted faq-zone" aria-labelledby="faq-title">
-        <FaqDeco words={items.map((x) => x.service.data.title.split(' ')[0])} />
+      <section class="section" aria-labelledby="faq-title">
         <div class="wrap narrow">
           <h2 id="faq-title" class="h2 center">Common questions</h2>
           <FaqList items={faqs} />
@@ -85,6 +105,4 @@ const crumbs = [
       </section>
     )
   }
-
-  <FinalCta idPrefix={`grp-${g.id}`} title={`Talk to us about ${d.title.toLowerCase()}`} />
 </BaseLayout>

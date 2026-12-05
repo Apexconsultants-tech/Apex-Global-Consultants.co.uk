@@ -51,7 +51,7 @@ export async function getSoftware() {
   return (await getCollection('software')).sort((a, b) => a.data.order - b.data.order);
 }
 
-/** The four service areas, each with its services resolved and in order. */
+/** Service areas with their services resolved and in order. */
 export async function getGroups() {
   const [groups, services] = await Promise.all([getCollection('service-groups'), getServices()]);
   return groups
@@ -72,14 +72,14 @@ export const groupHref = (groupId: string) => `/services/${groupId}/`;
 /** Approximate reading time from the article body (200 words per minute, minimum 1). */
 export const readMinutes = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
 
-/** Brand tone for a service area by position: deep blue, sky blue, deep green, green. */
-export const groupTones = ['blue-deep', 'blue', 'green-deep', 'green'] as const;
+const groupTones = ['blue-deep', 'blue', 'green-deep', 'green', 'teal'] as const;
+export const groupTone = (index: number) => groupTones[index % groupTones.length];
 
 /** Every service with the area it belongs to, its URL and its area's tone. */
 export async function getServiceIndex() {
   const groups = await getGroups();
   return groups.flatMap((g, gi) =>
-    g.items.map((s) => ({ service: s, group: g, href: serviceHref(g.id, s.id), tone: groupTones[gi % 4] })),
+    g.items.map((s) => ({ service: s, group: g, href: serviceHref(g.id, s.id), tone: groupTone(gi) })),
   );
 }
 export type ServiceRef = Awaited<ReturnType<typeof getServiceIndex>>[number];

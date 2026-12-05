@@ -5,7 +5,7 @@ icon: scales
 summary: Technical accounting support on IFRS, UK GAAP and FRS 102, from impairment models to ESG reporting.
 menuBlurb: IFRS 16, IAS 36, FRS 102 and ESG reporting
 image: ../../assets/services/accounting-advisory.jpg
-imageAlt: Accounting adviser reviewing lease schedules with a client
+imageAlt: Colleagues discussing charts displayed on a laptop
 seoTitle: IFRS and FRS 102 accounting advisory | Apex Global
 seoDescription: 'Technical accounting advisory for UK and international companies: IAS 36 impairment models, IFRS 16 lease models, FRS 102 and IFRS compliance, ESG reporting.'
 included:
@@ -31,11 +31,11 @@ howWeHelp:
   - title: Big-firm technical depth, SME pace
     text: Our advisers work through the same standards that large-firm technical teams do, but you deal with them directly. That means quicker answers, models you can follow, and papers written for your auditors and board, not for us.
     image: ../../assets/help/accounting-advisory-1.jpg
-    imageAlt: Accounting advisers discussing a client file around a meeting table
+    imageAlt: Three colleagues talking around a meeting table
   - title: Models you keep and can reuse
     text: Every lease or impairment model we build is handed over with notes, so your team can roll it forward next year. If you would rather we do that too, we can.
     image: ../../assets/help/accounting-advisory-2.jpg
-    imageAlt: Laptop and tablet showing financial charts from a reusable model
+    imageAlt: Laptop and tablet showing bar and pie charts
 keyFacts:
   - value: '2026'
     label: FRS 102 periodic review changes apply to periods beginning on or after 1 January

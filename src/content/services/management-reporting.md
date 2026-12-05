@@ -5,7 +5,7 @@ icon: trend
 summary: Monthly reports, forecasts and KPIs that show what is happening and what to do next.
 menuBlurb: KPIs, cash flow forecasts and variance analysis
 image: ../../assets/services/management-reporting.jpg
-imageAlt: Manager presenting a KPI dashboard to colleagues
+imageAlt: Dashboard showing financial charts and key metrics
 seoTitle: "Management accounts and reporting services | Apex Global"
 seoDescription: 'Management reporting for growing businesses: performance and revenue reports, cash flow forecasts, variance and trend analysis, benchmarking and KPI monitoring.'
 included:

@@ -8,7 +8,7 @@ reviewed: 2026-11-06
 reviewer: 'Sandeep Kumar, Director'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/making-tax-digital.jpg
-imageAlt: Laptop on a desk showing financial charts and figures in cloud accounting software
+imageAlt: Laptop displaying a dashboard with financial figures and charts
 topics: [Making Tax Digital, Self Assessment, VAT]
 featured: true
 ---

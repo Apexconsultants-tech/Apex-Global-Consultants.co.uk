@@ -41,6 +41,7 @@ const services = defineCollection({
       priceNote: z.string(),
       // Optional richer sections; each renders only when present.
       actsFor: z.array(z.object({ label: z.string(), icon: IconName })).max(8).optional(),
+      processTitle: z.string().optional(),
       process: z.array(z.object({ title: z.string(), text: z.string() })).min(3).max(5).optional(),
       keyDates: z
         .object({
@@ -146,7 +147,7 @@ const software = defineCollection({
     }),
 });
 
-// The four service areas used by the menu, homepage explorer and /services/[group]/ hubs.
+// Service areas used by the menu, homepage explorer and /services/[group]/ hubs.
 const serviceGroups = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/service-groups' }),
   schema: ({ image }) =>

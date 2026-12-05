@@ -5,7 +5,7 @@ icon: percent
 summary: Corporate and personal tax compliance, VAT and Making Tax Digital, with planning built in.
 menuBlurb: Corporation tax, personal tax, VAT and MTD
 image: ../../assets/services/taxation.jpg
-imageAlt: Tax adviser meeting a business owner at a desk
+imageAlt: Calculator and pen beside tax forms and receipts
 seoTitle: "Tax returns, VAT and Corporation Tax accountants | Apex Global"
 seoDescription: "Self Assessment tax returns from £150, VAT returns from £75 and Corporation Tax from £350, plus Making Tax Digital support from accountants in Altrincham."
 included:

@@ -8,7 +8,7 @@ reviewed: 2026-11-06
 reviewer: 'Sandeep Kumar, Director'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/cash-flow-errors.jpg
-imageAlt: Calculator on printed financial statements next to a laptop
+imageAlt: Calculator beside the keyboard of a silver laptop
 topics: [IAS 7, Financial reporting, FRC]
 ---
 

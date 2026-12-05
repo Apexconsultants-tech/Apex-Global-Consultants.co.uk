@@ -8,7 +8,7 @@ reviewed: 2026-11-06
 reviewer: 'Sandeep Kumar, Director'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/payroll-essentials.jpg
-imageAlt: Reading glasses resting on a laptop keyboard beside a calculator, ready for a payroll run
+imageAlt: Reading glasses on a laptop keyboard beside a calculator
 topics: [Payroll, Directors, Employers]
 featured: true
 ---
