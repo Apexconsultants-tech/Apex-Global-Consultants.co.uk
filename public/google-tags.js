@@ -4,13 +4,29 @@
   // loaded separately here: loading it twice would double count every visit.
   const containerId = 'GTM-5NGW5QTC';
 
+  // The choice is kept for 12 months, then the banner asks again.
   const preferenceKey = 'apex-analytics-consent';
+  const preferenceTimeKey = 'apex-analytics-consent-at';
+  const maxAge = 365 * 24 * 60 * 60 * 1000;
   const preference = () => {
     try {
-      return localStorage.getItem(preferenceKey);
+      const value = localStorage.getItem(preferenceKey);
+      if (!value) return null;
+      const savedAt = Number(localStorage.getItem(preferenceTimeKey));
+      if (!savedAt || Date.now() - savedAt > maxAge) {
+        localStorage.removeItem(preferenceKey);
+        localStorage.removeItem(preferenceTimeKey);
+        if (value === 'granted') clearGoogleCookies();
+        return null;
+      }
+      return value;
     } catch {
       return null;
     }
+  };
+  const savePreference = (choice) => {
+    localStorage.setItem(preferenceKey, choice);
+    localStorage.setItem(preferenceTimeKey, String(Date.now()));
   };
 
   let tagsLoaded = false;
@@ -49,7 +65,11 @@
     }
   };
 
-  if (preference() === 'granted') loadTags();
+  // A cookie written while the page was unloading can survive a withdrawal, so clear again
+  // on every load without consent.
+  const initial = preference();
+  if (initial === 'granted') loadTags();
+  else if (initial === 'denied') clearGoogleCookies();
 
   const banners = () => document.querySelectorAll('[data-cookie-banner]');
   let reopenedFrom = null;
@@ -105,7 +125,7 @@
     const choice = button.dataset.analyticsChoice;
     const previous = preference();
     try {
-      localStorage.setItem(preferenceKey, choice);
+      savePreference(choice);
     } catch {
       for (const status of document.querySelectorAll('[data-analytics-status]')) {
         status.textContent = 'Your browser could not save this preference.';
@@ -113,7 +133,9 @@
       return;
     }
     if (previous === 'granted' && choice !== 'granted') {
-      // Tags cannot be unloaded from a running page, so clear their cookies and reload.
+      // Tags cannot be unloaded from a running page: tell them consent is withdrawn so they stop
+      // writing cookies, clear the cookies and reload.
+      if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
       clearGoogleCookies();
       window.location.reload();
       return;
