@@ -686,3 +686,12 @@
 .price-side { padding: var(--s3); border-radius: 20px; background: var(--color-white); color: var(--color-ink); justify-items: stretch; }
 @media (min-width: 768px) { .price-card { grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem); } }
 @media (prefers-reduced-motion: reduce) { .inc-card::after { transition: none; } }
+
+/* ---- first-visit cookie banner (shown by public/google-tags.js until a choice is stored) ---- */
+.cookie-banner { position: fixed; z-index: 60; left: var(--s2); right: var(--s2); bottom: calc(var(--s2) + env(safe-area-inset-bottom)); max-width: 36rem; max-height: calc(100dvh - 2 * var(--s2)); overflow-y: auto; padding: var(--s3); background: var(--color-white); color: var(--color-ink); border: 1px solid var(--color-tint-20); border-radius: var(--radius); box-shadow: var(--shadow); }
+.cookie-banner[hidden] { display: none; }
+.cookie-banner-title { font-size: var(--fs-h3); margin: 0 0 var(--s1); }
+.cookie-banner-text { margin: 0; color: var(--color-muted); }
+.cookie-banner-text a { display: inline-block; margin-top: var(--s1); font-weight: 650; }
+.cookie-banner-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--s1); margin-top: var(--s2); }
+@media (min-width: 1024px) { .cookie-banner { left: var(--s4); right: auto; bottom: var(--s4); } }
