@@ -1,0 +1,17 @@
+---
+// First-visit consent banner. Hidden by default; public/google-tags.js shows it only when no
+// choice is stored, and its buttons use the same data-analytics-choice handler as the
+// Cookie settings buttons on /privacy/. Both buttons share one style (equal prominence).
+---
+
+<section class="cookie-banner" aria-labelledby="cookie-banner-title" data-cookie-banner hidden>
+  <h2 id="cookie-banner-title" class="cookie-banner-title">Cookies on this website</h2>
+  <p class="cookie-banner-text">
+    We use necessary cookies to keep the site secure. With your consent we also use Google Analytics cookies to see how the site is used.
+    <a href="/privacy/#s2-4">Cookie settings and privacy</a>
+  </p>
+  <div class="cookie-banner-actions">
+    <button type="button" class="btn btn-primary" data-analytics-choice="granted">Accept analytics cookies</button>
+    <button type="button" class="btn btn-primary" data-analytics-choice="denied">Reject analytics cookies</button>
+  </div>
+</section>
