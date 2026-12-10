@@ -45,7 +45,7 @@ const schema = [
       </div>
     </header>
     <div class="wrap article-body">
-      <Image src={d.image} alt={d.imageAlt} widths={[480, 720, 960, 1440]} sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)" loading="eager" fetchpriority="high" class="article-img" />
+      <Image src={d.image} alt={d.imageAlt} widths={[640, 960, 1280]} sizes="(min-width: 960px) 900px, 100vw" loading="eager" fetchpriority="high" class="article-img" />
       <div class="prose article-prose">
         <Content />
       </div>

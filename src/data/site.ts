@@ -51,10 +51,10 @@ export const site = {
   hero: {
     // The visual beside the headline is HeroScene.astro (animated, no media files).
     // Headline: clear about what we do, with a confident, premium tone. No "best"/"top" claims.
-    title: 'Accounting, tax and business advice.',
-    titleAccent: 'All under one roof.',
-    line: 'From bookkeeping and payroll to complex tax matters and international business support, we help you keep your finances organised and plan ahead.',
-    points: ['Fixed fees agreed upfront', 'One dedicated accountant', 'Support for UK and overseas businesses'],
+    title: 'Accounting and tax,',
+    titleAccent: 'handled with precision.',
+    line: 'One dedicated accountant for your books, payroll, tax and reporting, at a fixed fee agreed before we start.',
+    points: ['Fixed fees', 'UK and overseas companies', 'Cloud accounting set up for you'],
   },
 } as const;
 

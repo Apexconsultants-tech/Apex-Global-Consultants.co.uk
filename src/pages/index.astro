@@ -1,15 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
-import Trust from '../components/home/Trust.astro';
-import HomeServices from '../components/home/HomeServices.astro';
+import HelpSelector from '../components/home/HelpSelector.astro';
+import Explorer from '../components/home/Explorer.astro';
 import WhoWeHelp from '../components/home/WhoWeHelp.astro';
 import WhyApex from '../components/home/WhyApex.astro';
 import SoftwareShowcase from '../components/home/SoftwareShowcase.astro';
 import Steps from '../components/home/Steps.astro';
 import Switching from '../components/home/Switching.astro';
 import LatestInsights from '../components/home/LatestInsights.astro';
-import Testimonials from '../components/home/Testimonials.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import '../styles/homepage.css';
 ---
@@ -20,15 +19,14 @@ import '../styles/homepage.css';
   bodyClass="homepage"
 >
   <Hero />
-  <Trust />
-  <HomeServices />
+  <HelpSelector />
+  <Explorer />
   <WhoWeHelp />
   <WhyApex />
+  <SoftwareShowcase />
   <Steps />
   <Switching />
-  <SoftwareShowcase />
-  <Testimonials />
-  <LatestInsights publishedOnly />
+  <LatestInsights />
   <FinalCta idPrefix="home" />
 </BaseLayout>
 

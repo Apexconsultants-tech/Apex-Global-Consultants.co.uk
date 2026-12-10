@@ -4,14 +4,14 @@
 export const why = {
   eyebrow: 'Why Apex Global',
   title: 'Why businesses choose Apex Global',
-  intro: 'Know who handles your work, what it will cost and what happens next.',
+  intro: 'Six things you can hold us to from the first conversation.',
   points: [
-    { icon: 'users', title: 'A consistent point of contact', text: 'You speak to the same accountant as your business and reporting needs evolve.' },
-    { icon: 'pound', title: 'A written fee proposal', text: 'We agree the scope and fee before work starts, so you can budget with confidence.' },
-    { icon: 'globe', title: 'Help with UK obligations', text: 'We guide overseas groups through UK filings and reporting for their local entity.' },
-    { icon: 'cloud', title: 'A smoother software handover', text: 'We connect your bank, migrate records and show your team how to use the software.' },
-    { icon: 'scales', title: 'Technical reporting support', text: 'Get help applying IFRS, UK GAAP or FRS 102 when reporting gets more complex.' },
-    { icon: 'calendar', title: 'Support throughout the year', text: 'We keep track of recurring deadlines and explain what we need from you.' },
+    { icon: 'scales', title: 'Big-firm expertise, SME fees', text: 'Technical knowledge of IFRS, UK GAAP and tax, priced for owner-managed businesses.' },
+    { icon: 'users', title: 'One dedicated accountant', text: 'The same person handles your work, learns your business and answers your calls.' },
+    { icon: 'pound', title: 'Fixed fees agreed upfront', text: 'A written quote before we start, so you know the cost. No surprise bills.' },
+    { icon: 'globe', title: 'UK and international', text: 'Support for UK companies and overseas groups running a UK entity.' },
+    { icon: 'cloud', title: 'Cloud accounting set up', text: 'We set up, migrate and train you on cloud software, so your numbers stay current.' },
+    { icon: 'clock', title: 'Fast, clear responses', text: 'Straight answers in plain English, without waiting weeks for a reply.' },
   ],
 } as const;
 

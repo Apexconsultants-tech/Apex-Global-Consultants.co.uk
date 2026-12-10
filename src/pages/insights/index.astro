@@ -18,11 +18,11 @@ const crumbs = [
   breadcrumbs={crumbs}
 >
   <PageHero title="Insights" summary="Tax and reporting updates in plain English, reviewed and dated." crumbs={crumbs} />
-  <section class="section-sm" aria-label="Articles">
+  <section class="section" aria-label="Articles">
     <div class="wrap">
       {
         items.length ? (
-          <ul role="list" class="ins-grid ins-grid--archive">
+          <ul role="list" class="ins-grid">
             {items.map((a, i) => (
               <li class="ins-card">
                 <Image src={a.data.image} alt={a.data.imageAlt} widths={[400, 640, 800]} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class="ins-img" loading={i < 3 ? 'eager' : 'lazy'} />

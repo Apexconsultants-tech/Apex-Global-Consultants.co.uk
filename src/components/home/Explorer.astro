@@ -11,13 +11,11 @@ import { getGroups, groupHref, groupTone, serviceHref } from '../../lib/content'
  * Buttons use aria-expanded / aria-controls in both layouts.
  */
 interface Props {
-  id?: string;
   eyebrow?: string;
   title?: string;
   intro?: string;
 }
 const {
-  id = 'services',
   eyebrow = 'What we do',
   title = 'Our services, in five clear areas',
   intro = 'Choose an area to see what it covers and who it is for.',
@@ -25,7 +23,7 @@ const {
 const groups = await getGroups();
 ---
 
-<section class="section explorer-section" id={id} aria-labelledby="explorer-title">
+<section class="section explorer-section" id="services" aria-labelledby="explorer-title">
   <div class="wrap">
     <header class="section-head">
       <p class="eyebrow">{eyebrow}</p>
