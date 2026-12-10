@@ -1,8 +1,7 @@
 ---
 // Consent bar fixed to the bottom of the viewport. Hidden by default; public/google-tags.js shows
 // it when no choice is stored, or when a [data-cookie-settings] link (footer) is used. Its buttons
-// share the data-analytics-choice handler with the buttons on /privacy/. Both buttons use one
-// style so Accept and Reject have equal prominence.
+// share the data-analytics-choice handler with the buttons on /privacy/.
 ---
 
 <section class="cookie-banner" aria-labelledby="cookie-banner-title" data-cookie-banner tabindex="-1" hidden>
@@ -16,8 +15,8 @@
       <p class="cookie-banner-status" data-analytics-status aria-live="polite"></p>
     </div>
     <div class="cookie-banner-actions">
-      <button type="button" class="btn cookie-btn" data-analytics-choice="granted">Accept analytics cookies</button>
-      <button type="button" class="btn cookie-btn" data-analytics-choice="denied">Reject analytics cookies</button>
+      <button type="button" class="btn cookie-btn" data-analytics-choice="denied">Reject cookies</button>
+      <button type="button" class="btn cookie-btn" data-analytics-choice="granted">Accept cookies</button>
     </div>
   </div>
 </section>

@@ -708,8 +708,10 @@
 .cookie-banner-status { margin-top: .25rem; }
 .cookie-banner-status:empty { display: none; }
 .cookie-banner-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-.cookie-banner-actions .cookie-btn { min-height: 44px; padding: .4rem .65rem; border: 1.5px solid var(--color-primary-deep); border-radius: .5rem; background: var(--color-white); color: var(--color-primary-deep); font-size: .8125rem; line-height: 1.25; text-align: center; }
-.cookie-banner-actions .cookie-btn:hover, .cookie-banner-actions .cookie-btn[aria-pressed='true'] { background: var(--color-tint-10); transform: none; }
+.cookie-banner-actions .cookie-btn { min-height: 44px; padding: .4rem .65rem; border: 1.5px solid transparent; border-radius: .5rem; background: var(--color-primary-deep); color: var(--color-white); font-size: .8125rem; line-height: 1.25; text-align: center; }
+.cookie-banner-actions .cookie-btn[data-analytics-choice='granted'] { background: var(--color-accent); color: var(--color-ink); }
+.cookie-banner-actions .cookie-btn:hover { filter: brightness(.92); transform: none; }
+.cookie-banner-actions .cookie-btn[aria-pressed='true'] { border-color: currentColor; }
 @media (min-width: 960px) {
   .cookie-banner-row { grid-template-columns: minmax(0, 1fr) auto; }
   .cookie-banner-actions .cookie-btn { padding-inline: .875rem; }
