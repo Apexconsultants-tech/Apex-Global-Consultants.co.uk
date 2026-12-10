@@ -235,6 +235,7 @@ function initSteps(signal: AbortSignal) {
   const items = [...track.querySelectorAll<HTMLElement>('[data-step]')];
   const nums = items.map((li) => li.querySelector<HTMLElement>('.step-num')!);
   const wide = matchMedia('(min-width: 1024px)');
+  const motionOff = reducedMotion();
   let len = 0;
   let stops: number[] = [];
 
@@ -271,11 +272,14 @@ function initSteps(signal: AbortSignal) {
     paint(Math.max(0, Math.min(1, p)));
   };
   const onScroll = () => (raf ||= requestAnimationFrame(update));
-  const relayout = () => { layout(); update(); };
+  const relayout = () => {
+    layout();
+    if (motionOff) paint(1);
+    else update();
+  };
 
   relayout();
-  if (reducedMotion()) return paint(1);
-  addEventListener('scroll', onScroll, { passive: true, signal });
+  if (!motionOff) addEventListener('scroll', onScroll, { passive: true, signal });
   const ro = new ResizeObserver(relayout);
   ro.observe(track);
   signal.addEventListener('abort', () => ro.disconnect());

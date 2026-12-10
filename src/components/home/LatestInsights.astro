@@ -5,9 +5,10 @@ import { getInsights, formatDate, readMinutes } from '../../lib/content';
 
 interface Props {
   samples?: boolean;
+  publishedOnly?: boolean;
 }
-const { samples = false } = Astro.props;
-const items = (await getInsights(samples)).slice(0, 3);
+const { samples = false, publishedOnly = false } = Astro.props;
+const items = (await getInsights(samples)).filter(({ data }) => !publishedOnly || !data.draft).slice(0, 3);
 ---
 
 {
@@ -36,7 +37,7 @@ const items = (await getInsights(samples)).slice(0, 3);
               />
               <div class="ins-body">
                 <p class="ins-meta">
-                  <span class="tag">Tax year {a.data.taxYear}</span>
+                  <span class="tag">{a.data.topics[0] ?? `Tax year ${a.data.taxYear}`}</span>
                   <span>{readMinutes(a.body)} min read</span>
                 </p>
                 <h3 class="ins-title">
@@ -45,6 +46,7 @@ const items = (await getInsights(samples)).slice(0, 3);
                 <p class="ins-date">
                   <time datetime={a.data.published.toISOString().slice(0, 10)}>{formatDate(a.data.published)}</time>
                 </p>
+                <span class="home-card-link" aria-hidden="true">Read article <Icon name="arrow" size={17} /></span>
               </div>
             </li>
           ))}

@@ -1,30 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
-import HelpSelector from '../components/home/HelpSelector.astro';
-import Explorer from '../components/home/Explorer.astro';
+import Trust from '../components/home/Trust.astro';
+import HomeServices from '../components/home/HomeServices.astro';
 import WhoWeHelp from '../components/home/WhoWeHelp.astro';
 import WhyApex from '../components/home/WhyApex.astro';
 import SoftwareShowcase from '../components/home/SoftwareShowcase.astro';
 import Steps from '../components/home/Steps.astro';
 import Switching from '../components/home/Switching.astro';
 import LatestInsights from '../components/home/LatestInsights.astro';
+import Testimonials from '../components/home/Testimonials.astro';
 import FinalCta from '../components/home/FinalCta.astro';
+import '../styles/homepage.css';
 ---
 
 <BaseLayout
   title="Accountants in Altrincham and Manchester | Apex Global"
   description="Accountants in Altrincham, Greater Manchester: bookkeeping, tax returns, payroll, VAT and IFRS reporting for UK businesses and sole traders, at fixed fees."
+  bodyClass="homepage"
 >
   <Hero />
-  <HelpSelector />
-  <Explorer />
+  <Trust />
+  <HomeServices />
   <WhoWeHelp />
   <WhyApex />
-  <SoftwareShowcase />
   <Steps />
   <Switching />
-  <LatestInsights />
+  <SoftwareShowcase />
+  <Testimonials />
+  <LatestInsights publishedOnly />
   <FinalCta idPrefix="home" />
 </BaseLayout>
 

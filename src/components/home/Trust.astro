@@ -1,0 +1,25 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const features = [
+  { icon: 'scales', title: 'Professional expertise', text: 'Accounting, tax and financial reporting support.' },
+  { icon: 'globe', title: 'International support', text: 'Practical help for UK businesses and overseas groups with UK operations.' },
+  { icon: 'cloud', title: 'Cloud accounting', text: 'Set up or move to accounting software that suits your business.' },
+  { icon: 'users', title: 'Personal service', text: 'A named accountant who knows your business and your deadlines.' },
+];
+---
+
+<section class="section home-trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <h2 id="trust-title" class="h2">Your business deserves more than just an accountant.</h2>
+    <ul role="list" class="home-trust-grid">
+      {features.map((feature) => (
+        <li>
+          <Icon name={feature.icon} size={23} />
+          <h3>{feature.title}</h3>
+          <p>{feature.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

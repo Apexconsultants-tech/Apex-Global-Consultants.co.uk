@@ -1,0 +1,23 @@
+---
+import { getTestimonials } from '../../lib/content';
+
+const testimonials = (await getTestimonials()).filter(({ data }) => !data.draft);
+---
+
+{testimonials.length > 0 && (
+  <section class="section home-testimonials" aria-labelledby="testimonials-title">
+    <div class="wrap">
+      <h2 id="testimonials-title" class="h2">What our clients say</h2>
+      <ul role="list" class="home-testimonial-grid">
+        {testimonials.map(({ data }) => (
+          <li>
+            <figure>
+              <blockquote><p>{data.quote}</p></blockquote>
+              <figcaption><strong>{data.name}</strong><span>{data.jobTitle}, {data.company}</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

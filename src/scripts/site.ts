@@ -36,7 +36,20 @@ function initMega(signal: AbortSignal) {
   };
   const hoverable = matchMedia('(hover: hover) and (pointer: fine)');
 
-  toggle.addEventListener('click', () => (mega.hidden ? open() : close()), { signal });
+  const focusFirstGroup = () => {
+    open();
+    mega.querySelector<HTMLElement>('[data-mega-group]')?.focus();
+  };
+  toggle.addEventListener('click', (e) => {
+    if (e.detail === 0) focusFirstGroup();
+    else if (mega.hidden) open();
+    else close();
+  }, { signal });
+  toggle.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    focusFirstGroup();
+  }, { signal });
   for (const el of [item, mega]) {
     el.addEventListener('pointerenter', () => hoverable.matches && open(), { signal });
     el.addEventListener('pointerleave', () => {
