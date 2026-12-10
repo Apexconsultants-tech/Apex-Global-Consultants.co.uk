@@ -5,6 +5,8 @@
   --color-ink: #27364a;
   --color-offwhite: #f4f7fa;
   --home-border: #dbe4ed;
+  --home-green-tint: #edf4ee;
+  --home-green-border: #a5c2ab;
   --home-shadow: 0 12px 28px -20px rgb(16 75 142 / .32);
   --section-y: clamp(3rem, 2rem + 3.5vw, 5.625rem);
   --fs-h2: clamp(1.875rem, 1.46rem + 1.3vw, 2.625rem);
@@ -154,7 +156,7 @@
   border-top: 1px solid var(--home-border);
   padding: var(--s2) 0 .25rem;
 }
-.home-trust-grid .icon { color: var(--color-primary-deep); margin-bottom: .625rem; }
+.home-trust-grid .icon { color: var(--color-secondary-deep); margin-bottom: .625rem; }
 .home-trust-grid h3 { font-size: 1.0625rem; margin-bottom: .375rem; }
 .home-trust-grid p, .home-service-card p { font-size: .9375rem; color: var(--color-muted); }
 .homepage .home-section-head { display: flex; flex-wrap: wrap; max-width: none; justify-content: space-between; align-items: baseline; gap: .625rem 1.25rem; }
@@ -168,12 +170,23 @@
   border-radius: var(--radius);
   background: var(--color-white);
 }
-.home-service-card { transition: border-color .2s, box-shadow .2s; }
-.home-service-card:hover, .home-service-card:focus-within { border-color: var(--color-primary-deep); box-shadow: var(--home-shadow); }
+.home-service-card { transition: background-color .2s, border-color .2s, box-shadow .2s; }
+.home-service-card:focus-within {
+  background: var(--home-green-tint);
+  border-color: var(--home-green-border);
+  box-shadow: var(--home-shadow);
+}
+@media (hover: hover) {
+  .home-service-card:hover {
+    background: var(--home-green-tint);
+    border-color: var(--home-green-border);
+    box-shadow: var(--home-shadow);
+  }
+}
 .home-service-card h3 { font-size: 1.1875rem; }
 .home-service-card a { color: inherit; text-decoration: none; }
 .home-service-card a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-.home-service-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .5rem; background: #edf3fa; color: var(--color-primary-deep); }
+.home-service-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .5rem; background: var(--home-green-tint); color: var(--color-secondary-deep); }
 .home-card-link { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; color: var(--color-primary-deep); font-size: .875rem; }
 .home-service-card:hover .home-card-link { text-decoration: underline; }
 .homepage .home-services .help { margin-top: var(--s3); border-radius: var(--radius); background: var(--color-offwhite); padding-block: var(--s2); }
@@ -226,7 +239,7 @@
 .homepage .why-item:hover { transform: none; box-shadow: none; }
 .homepage .why-icon { border-radius: .5rem; box-shadow: none; }
 .homepage .steps { padding-top: 0; }
-.homepage .switch { background: #edf4ee; }
+.homepage .switch { background: var(--home-green-tint); }
 .homepage .switch-img { border-radius: var(--radius); }
 
 .homepage .soft { background: var(--color-offwhite); color: var(--color-ink); }
