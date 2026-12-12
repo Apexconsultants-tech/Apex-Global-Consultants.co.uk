@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/page/PageHero.astro';
 import FinalCta from '../../components/home/FinalCta.astro';
-import { getInsights, formatDate, readMinutes } from '../../lib/content';
+import { getInsights, readMinutes } from '../../lib/content';
 
 const items = await getInsights();
 const crumbs = [
@@ -17,7 +17,7 @@ const crumbs = [
   description="Plain-English UK tax, accounting, company and payroll guides, including overseas business, property companies, directors' tax returns and workplace pensions, reviewed by our accountants."
   breadcrumbs={crumbs}
 >
-  <PageHero title="Insights" summary="Tax and reporting updates in plain English, reviewed and dated." crumbs={crumbs} />
+  <PageHero title="Insights" summary="Tax and reporting updates in plain English." crumbs={crumbs} />
   <section class="section" aria-label="Articles">
     <div class="wrap">
       {
@@ -34,7 +34,6 @@ const crumbs = [
                   <h2 class="ins-title">
                     <a href={`/insights/${a.id}/`} class="ins-link">{a.data.title}</a>
                   </h2>
-                  <p class="ins-date"><time datetime={a.data.published.toISOString().slice(0, 10)}>{formatDate(a.data.published)}</time></p>
                 </div>
               </li>
             ))}

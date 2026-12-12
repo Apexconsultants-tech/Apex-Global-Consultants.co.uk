@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
-import { getInsights, formatDate, readMinutes } from '../../lib/content';
+import { getInsights, readMinutes } from '../../lib/content';
 
 interface Props {
   samples?: boolean;
@@ -42,9 +42,6 @@ const items = (await getInsights(samples)).slice(0, 3);
                 <h3 class="ins-title">
                   <a href={`/insights/${a.id}/`} class="ins-link">{a.data.title}</a>
                 </h3>
-                <p class="ins-date">
-                  <time datetime={a.data.published.toISOString().slice(0, 10)}>{formatDate(a.data.published)}</time>
-                </p>
               </div>
             </li>
           ))}

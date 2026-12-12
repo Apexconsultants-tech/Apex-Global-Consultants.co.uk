@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
 import Logo from '../ui/Logo.astro';
 import { site, mainNav, telHref, mailHref, whatsappHref, taxReturnHref } from '../../data/site';
-import { getGroups, getInsights, groupHref, groupTone, serviceHref, formatDate } from '../../lib/content';
+import { getGroups, getInsights, groupHref, groupTone, serviceHref } from '../../lib/content';
 
 interface Props {
   samples?: boolean;
@@ -131,7 +131,6 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
                   <Image src={ins.data.image} alt={ins.data.imageAlt} width={320} height={180} loading="lazy" class="mega-insight-img" />
                   <span class="mega-insight-meta">Insight · Tax year {ins.data.taxYear}</span>
                   <strong>{ins.data.title}</strong>
-                  <span class="mega-insight-date">{formatDate(ins.data.published)}</span>
                 </a>
               )}
             </div>
