@@ -5,7 +5,7 @@ description: A plain-English tax guide for Uber, Bolt, FreeNow and minicab drive
 taxYear: '2026/27'
 published: 2026-11-06
 reviewed: 2026-11-06
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/taxi-drivers-tax.jpg
 imageAlt: A black cab at night with its yellow TAXI sign lit

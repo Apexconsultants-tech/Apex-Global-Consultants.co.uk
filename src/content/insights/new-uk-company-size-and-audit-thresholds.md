@@ -5,7 +5,7 @@ description: "UK company size limits rose by around 50% from 6 April 2025. See t
 taxYear: '2026/27'
 published: 2026-11-06
 reviewed: 2026-11-06
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/audit-thresholds.jpg
 imageAlt: Modern red-brick office building with large windows

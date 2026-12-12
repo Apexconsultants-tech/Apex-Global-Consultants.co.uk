@@ -5,7 +5,7 @@ description: "Making Tax Digital for Income Tax explained: who must join from Ap
 taxYear: '2026/27'
 published: 2026-11-06
 reviewed: 2026-11-06
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/making-tax-digital.jpg
 imageAlt: Laptop displaying a dashboard with financial figures and charts

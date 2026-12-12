@@ -27,12 +27,12 @@ export const site = {
   icoNumber: 'ZB825809',
   geo: { lat: 53.3978, lng: -2.36 }, // approximate: Atlantic Street, Altrincham (centre of the contact page map)
   // Office landline.
-  phone: { display: '+44 (0)161 4575 303', tel: '+441614575303' },
+  phone: { display: '+44 1614 575 303', tel: '+441614575303' },
   email: 'info@apexglobalconsultants.co.uk',
   whatsapp: {
     // Digits only, international format without + (e.g. 447700900000).
     number: '447777622790',
-    display: '+44 7777 622790',
+    display: '+44 7777 622 790',
   },
   social: [
     // Public profile URLs only. An empty list hides the icons.

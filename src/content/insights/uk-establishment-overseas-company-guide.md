@@ -5,7 +5,7 @@ description: 'Learn how overseas companies register a UK establishment, meet Com
 taxYear: '2026/27'
 published: 2026-11-30
 reviewed: 2026-11-30
-reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/audit-thresholds.jpg
 imageAlt: Modern red-brick office building with large windows

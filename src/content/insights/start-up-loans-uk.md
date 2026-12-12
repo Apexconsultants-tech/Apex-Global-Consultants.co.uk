@@ -5,7 +5,7 @@ description: The government-backed Start Up Loan explained, covering eligibility
 taxYear: '2026/27'
 published: 2026-11-06
 reviewed: 2026-11-06
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/start-up-loans.jpg
 imageAlt: A small start-up team planning around a table with laptops, notebooks and coffee

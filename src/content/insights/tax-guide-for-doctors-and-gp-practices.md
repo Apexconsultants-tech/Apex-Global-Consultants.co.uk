@@ -5,7 +5,7 @@ description: 'Tax for hospital doctors, salaried GPs, GP partners, locums and pr
 taxYear: '2026/27'
 published: 2026-12-09
 reviewed: 2026-12-09
-reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/payroll-essentials.jpg
 imageAlt: Reading glasses on a laptop keyboard beside a calculator

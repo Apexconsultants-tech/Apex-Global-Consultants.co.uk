@@ -5,7 +5,7 @@ description: How UK directors keep a company on the register, from accounts and 
 taxYear: '2026/27'
 published: 2026-11-18
 reviewed: 2026-11-18
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/company-strike-off.jpg
 imageAlt: Company paperwork, a calculator, pens and a coffee on a busy desk

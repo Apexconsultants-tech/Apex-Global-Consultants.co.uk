@@ -5,7 +5,7 @@ description: 'Selling a home or land in India while living in the UK? See how In
 taxYear: '2026/27'
 published: 2026-12-12
 reviewed: 2026-12-12
-reviewer: 'Technical review pending'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/locations/cheshire.jpg
 imageAlt: Bright home office with a desk, plants and large windows

@@ -5,7 +5,7 @@ description: A plain-English tax guide for cafés, restaurants, takeaways, event
 taxYear: '2026/27'
 published: 2026-11-23
 reviewed: 2026-11-23
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/catering-tax.jpg
 imageAlt: Plates of salad and open sandwiches on a café counter

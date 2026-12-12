@@ -5,7 +5,7 @@ description: A plain-English guide to how UK partnerships and LLPs are set up, t
 taxYear: '2026/27'
 published: 2026-11-18
 reviewed: 2026-11-18
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/partnership-tax.jpg
 imageAlt: Two business partners shaking hands across a desk

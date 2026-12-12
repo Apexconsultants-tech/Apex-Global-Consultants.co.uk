@@ -5,7 +5,7 @@ description: 'A 2025/26 tax return guide for directors of close companies, expla
 taxYear: '2025/26'
 published: 2026-11-30
 reviewed: 2026-11-30
-reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/year-end-checklist.jpg
 imageAlt: Stacks of pound coins rising like a growth chart

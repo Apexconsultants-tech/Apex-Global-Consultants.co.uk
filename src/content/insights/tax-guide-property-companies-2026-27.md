@@ -5,7 +5,7 @@ description: 'Understand UK property company tax for 2026/27, including trading 
 taxYear: '2026/27'
 published: 2026-11-30
 reviewed: 2026-11-30
-reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/cash-flow-errors.jpg
 imageAlt: Calculator beside the keyboard of a silver laptop

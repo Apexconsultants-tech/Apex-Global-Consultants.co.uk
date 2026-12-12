@@ -5,7 +5,7 @@ description: The third edition of the IFRS for SMEs Accounting Standard brings i
 taxYear: '2026/27'
 published: 2026-11-06
 reviewed: 2026-11-06
-reviewer: 'Sandeep Kumar, Director'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/ifrs-for-smes.jpg
 imageAlt: Colleagues discussing a document around a table with an open laptop

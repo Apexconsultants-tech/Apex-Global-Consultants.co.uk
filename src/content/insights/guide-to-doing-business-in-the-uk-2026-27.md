@@ -5,7 +5,7 @@ description: 'A practical 2026/27 guide for businesses entering the UK, covering
 taxYear: '2026/27'
 published: 2026-11-30
 reviewed: 2026-11-30
-reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/misc/about.jpg
 imageAlt: Modern office building representing the UK business environment

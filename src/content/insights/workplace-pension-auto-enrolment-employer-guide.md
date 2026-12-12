@@ -5,7 +5,7 @@ description: 'A 2026/27 UK employer guide to workplace pension auto-enrolment, s
 taxYear: '2026/27'
 published: 2026-11-30
 reviewed: 2026-11-30
-reviewer: 'Sandeep Kumar, FCA (ICAP), ACCA'
+reviewer: 'Advisory Team'
 author: 'Apex Global Consulting Services'
 image: ../../assets/insights/payroll-essentials.jpg
 imageAlt: Reading glasses on a laptop keyboard beside a calculator
